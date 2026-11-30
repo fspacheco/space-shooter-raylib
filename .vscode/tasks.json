@@ -2,26 +2,12 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "type": "cppbuild",
+            "type": "shell",
             "label": "Compilar Raylib Jogo",
-            "command": "/usr/bin/gcc",
-            "args": [
-                "-fdiagnostics-color=always",
-                "-g",
-                "${file}",
-                "ship.c",
-                "-o",
-                "${fileDirname}/${fileBasenameNoExtension}",
-                "-lraylib",
-                "-lGL",
-                "-lm",
-                "-lpthread",
-                "-ldl",
-                "-lrt",
-                "-lX11"
-            ],
+            "command": "make",
+            "args": [],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${workspaceFolder}/src"
             },
             "problemMatcher": [
                 "$gcc"
@@ -30,7 +16,20 @@
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Tarefa customizada para compilar Raylib no Linux."
+            "detail": "Compila todos os .c em src/ via Makefile (novos arquivos entram automaticamente)."
+        },
+        {
+            "type": "shell",
+            "label": "Limpar Raylib Jogo",
+            "command": "make",
+            "args": [
+                "clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/src"
+            },
+            "problemMatcher": [],
+            "detail": "Remove o executavel gerado em src/."
         }
     ]
 }
