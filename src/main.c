@@ -1,7 +1,7 @@
 /* Bloco 10 - Shooter com efeitos sonoros e música */
 #include "objects.h"
 #include "raylib.h"
-#include "../../resource_dir.h"
+#include "resource_dir.h"
 
 const int SCREEN_WIDTH = 800;
 const int SCREEN_HEIGHT = 400;
@@ -64,9 +64,8 @@ void start_explosion(Explosion e[], int size, float x, float y);
 void update_explosions(Explosion e[], int size, float dt);
 void draw_explosions(const Explosion e[], int size);
 
-void colide_bullets(Bullet b[], int bSize, Comet c[], int cSize,
-                    Explosion e[], int eSize, SpaceShip *ship,
-                    const Sounds *sounds);
+void colide_bullets(Bullet b[], int bSize, Comet c[], int cSize, Explosion e[],
+                    int eSize, SpaceShip *ship, const Sounds *sounds);
 void colide_comets(Comet c[], int cSize, Explosion e[], int eSize,
                    SpaceShip *ship, const Sounds *sounds);
 
@@ -98,22 +97,24 @@ int main(void) {
 
     while (!WindowShouldClose()) {
         float dt = GetFrameTime();
-        UpdateMusicStream(sounds.music); /* em todo quadro, até no fim de jogo */
+        UpdateMusicStream(
+            sounds.music); /* em todo quadro, até no fim de jogo */
         if (IsKeyPressed(KEY_M))
             toggle_music(&sounds);
 
         if (!game_over) {
             /* ATUALIZAR */
             move_ship(&ship, dt);
-            if (IsKeyPressed(KEY_SPACE) && fire_bullet(bullets, NUM_BULLETS, &ship))
+            if (IsKeyPressed(KEY_SPACE) &&
+                fire_bullet(bullets, NUM_BULLETS, &ship))
                 play_laser(&sounds); /* só toca se o tiro saiu */
             update_bullets(bullets, NUM_BULLETS, dt);
             spawn_comet(comets, NUM_COMETS);
             update_comets(comets, NUM_COMETS, dt);
-            colide_bullets(bullets, NUM_BULLETS, comets, NUM_COMETS,
-                           explosions, NUM_EXPLOSIONS, &ship, &sounds);
-            colide_comets(comets, NUM_COMETS, explosions, NUM_EXPLOSIONS,
-                          &ship, &sounds);
+            colide_bullets(bullets, NUM_BULLETS, comets, NUM_COMETS, explosions,
+                           NUM_EXPLOSIONS, &ship, &sounds);
+            colide_comets(comets, NUM_COMETS, explosions, NUM_EXPLOSIONS, &ship,
+                          &sounds);
             if (ship.lives <= 0) {
                 game_over = true;
                 PlaySound(sounds.game_over);
@@ -145,8 +146,8 @@ int main(void) {
             draw_comets(comets, NUM_COMETS, &assets);
             draw_explosions(explosions, NUM_EXPLOSIONS);
             draw_lives(&ship, &assets);
-            DrawText(TextFormat("Score: %d", ship.score), SCREEN_WIDTH - 130,
-                     8, 20, WHITE);
+            DrawText(TextFormat("Score: %d", ship.score), SCREEN_WIDTH - 130, 8,
+                     20, WHITE);
             if (!sounds.music_on)
                 DrawText("music off (M)", SCREEN_WIDTH - 130, 32, 10, GRAY);
         } else {
@@ -212,8 +213,7 @@ Rectangle frame_rect(const Animation *anim) {
 
 void draw_animation(const Animation *anim, Vector2 center, float scale) {
     Rectangle src = frame_rect(anim);
-    Rectangle dst = {center.x, center.y, src.width * scale,
-                     src.height * scale};
+    Rectangle dst = {center.x, center.y, src.width * scale, src.height * scale};
     Vector2 origin = {dst.width / 2, dst.height / 2};
     DrawTexturePro(anim->texture, src, dst, origin, 0.0f, WHITE);
 }
@@ -526,9 +526,8 @@ void draw_explosions(const Explosion e[], int size) {
 
 /* ---------- colisões ---------- */
 
-void colide_bullets(Bullet b[], int bSize, Comet c[], int cSize,
-                    Explosion e[], int eSize, SpaceShip *ship,
-                    const Sounds *sounds) {
+void colide_bullets(Bullet b[], int bSize, Comet c[], int cSize, Explosion e[],
+                    int eSize, SpaceShip *ship, const Sounds *sounds) {
     for (int i = 0; i < bSize; i++) {
         if (!b[i].active)
             continue;
